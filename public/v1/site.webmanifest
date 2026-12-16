@@ -1,0 +1,21 @@
+{
+    "name": "Goodluck Lawani - Fullstack Developer",
+    "short_name": "Goody",
+    "description": "Frontend engineer with 4 years of React and Next.js. Built the frontends of two production SaaS platforms at Rokswood and ships AI-assisted products of his own.",
+    "icons": [
+        {
+        "src": "/v1/android-chrome-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+        },
+        {
+        "src": "/v1/android-chrome-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+        }
+    ],
+    "theme_color": "#0090f1",
+    "background_color": "#ffffff",
+    "display": "standalone",
+    "start_url": "/v1/"
+}
