@@ -490,14 +490,29 @@ export type SideProject = {
 export const OTHER_PROJECTS: SideProject[] = [
   {
     name: "Cybermedical",
-    line: "A dashboard that sorts attack reports by severity and adds an AI-written analysis of each.",
-    stack: "Next.js, Supabase, Vercel AI SDK",
+    line: "Ranks attack reports and writes an AI analysis.",
+    stack: "Next.js, Supabase, AI SDK",
     link: { label: "Source", href: "https://github.com/civilgoody/cybermedical" },
   },
   {
     name: "Shazam Bot",
-    line: "A Telegram bot that names the song in any video, voice note or link.",
-    stack: "Python, Telegram Bot API",
+    line: "Names the song in any video or voice note.",
+    stack: "Telegram bot, Python",
+  },
+  {
+    name: "Liz",
+    line: "Send a video link, get the video back.",
+    stack: "Telegram bot, yt-dlp",
+  },
+  {
+    name: "xclip",
+    line: "Cuts clips and stills at the times you type.",
+    stack: "Telegram bot, ffmpeg",
+  },
+  {
+    name: "Gallery",
+    line: "A Pinterest-style wall for my Telegram media.",
+    stack: "Node, Fastify",
   },
 ];
 
