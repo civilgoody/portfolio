@@ -38,7 +38,7 @@ export type Project = {
   /** Role and stack, shown beside the case-study heading. */
   role: string;
   stack: string;
-  links: { live?: string; source?: string };
+  links: { live?: string; source?: string; writeup?: string };
   /** Shown when there is no public link, so the missing link reads as a choice. */
   privacyNote?: string;
   stageShot: Shot;
@@ -398,7 +398,10 @@ export const PROJECTS: Project[] = [
       "My old portfolio worked, but it felt plain and said little about how I work. I rebuilt it around one idea: everything useful on a page should fit on one screen.",
     role: "Design and build, solo. December 2026.",
     stack: "Next.js, React, TypeScript, CSS",
-    links: { source: "https://github.com/civilgoody/portfolio" },
+    links: {
+      source: "https://github.com/civilgoody/portfolio",
+      writeup: "https://github.com/civilgoody/portfolio/blob/main/docs/how-i-built-this.md",
+    },
     stageShot: shot("/images/work/this-site-home.webp", "This portfolio's home page, with the EzzFpl stage and project tabs"),
     sections: [
       {
