@@ -917,9 +917,63 @@ svg {
     font-size: 15px;
   }
 
-  [role="tab"] span,
-  .arrows {
+  [role="tab"] span {
     display: none;
+  }
+
+  /* Tabs move above the stage so every project is named on the first screen. */
+  .showcase {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .switcher {
+    order: -1;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 4px 0;
+    border-top: 1px solid #3a3d44;
+  }
+
+  .showcase > .intro {
+    order: -2;
+    padding-bottom: 18px;
+  }
+
+  /* Small arrows on phones: a visible way through besides swiping. */
+  .arrows {
+    gap: 6px;
+  }
+
+  .arrows button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .deck-home {
+    width: 40px;
+    height: 40px;
+    margin-right: 14px;
+  }
+
+  .deck-home::after {
+    right: -8px;
+  }
+
+  /* Bigger tap areas without changing how the links look. */
+  .brand,
+  .site-header nav a,
+  .site-footer a,
+  .actions a:not(.pill),
+  .points a {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  .stage small,
+  .points dt {
+    font-size: 12px;
   }
 
   .site-footer {
@@ -928,6 +982,28 @@ svg {
     justify-content: center;
     gap: 8px;
     padding: 20px 0;
+  }
+}
+
+/* Narrow phones (320-359px): keep the wordmark and nav from touching. */
+@media (max-width: 359px) {
+  .brand {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .brand-mark {
+    width: 19px;
+    height: 13px;
+  }
+
+  .site-header nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .stage {
+    padding: 22px;
   }
 }
 
