@@ -55,6 +55,11 @@ export default async function CaseStudyPage({ params }: Params) {
                 Source <ArrowUpRight aria-hidden="true" />
               </a>
             )}
+            {project.links.writeup && (
+              <a href={project.links.writeup} target="_blank" rel="noopener noreferrer">
+                Read how I built it <ArrowUpRight aria-hidden="true" />
+              </a>
+            )}
             {project.privacyNote && <span className="note">{project.privacyNote}</span>}
           </div>
         </div>
