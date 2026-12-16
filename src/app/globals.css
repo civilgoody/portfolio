@@ -437,10 +437,38 @@ svg {
   border-bottom: 1px solid #3a3d44;
 }
 
+/* One line at every width: scroll sideways instead of wrapping. */
 [role="tablist"] {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px clamp(18px, 2.4vw, 34px);
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  gap: clamp(16px, 1.9vw, 28px);
+  scrollbar-width: none;
+}
+
+[role="tablist"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each edge fades only while there are tabs hidden past it. */
+[role="tablist"][data-fade-left],
+[role="tablist"][data-fade-right] {
+  mask-image: linear-gradient(
+    90deg,
+    var(--fade-l, #000) 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    var(--fade-r, #000) 100%
+  );
+}
+
+[role="tablist"][data-fade-left] {
+  --fade-l: transparent;
+}
+
+[role="tablist"][data-fade-right] {
+  --fade-r: transparent;
 }
 
 [role="tab"] {
@@ -652,7 +680,6 @@ svg {
   flex: none;
   width: 34px;
   height: 34px;
-  margin-right: 4px;
   border-radius: 8px;
   color: var(--muted);
   font-size: 19px;
@@ -671,9 +698,20 @@ svg {
   background: rgb(255 255 255 / 0.06);
 }
 
-.deck-home + [role="tablist"] {
-  padding-left: 20px;
-  border-left: 1px solid var(--line);
+/* Divider lives on the icon, so the tab row's edge fade can't erase it. */
+.deck-home {
+  position: relative;
+  margin-right: 24px;
+}
+
+.deck-home::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: -13px;
+  width: 1px;
+  background: var(--line);
 }
 
 .next-link {
@@ -863,13 +901,7 @@ svg {
   }
 
   [role="tablist"] {
-    flex-wrap: nowrap;
-    overflow-x: auto;
     gap: 22px;
-    padding-right: 32px;
-    scrollbar-width: none;
-    /* Fade the right edge so it's clear more tabs sit off-screen. */
-    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
   }
 
   [role="tab"] {
