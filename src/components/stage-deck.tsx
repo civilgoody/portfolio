@@ -35,6 +35,8 @@ type Props = {
 export function StageDeck({ heading, intro, label, slides, aside, lead }: Props) {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tablist = useRef<HTMLDivElement | null>(null);
+  const [fade, setFade] = useState({ left: false, right: false });
   const swipeStart = useRef<number | null>(null);
   const count = slides.length;
   const active = slides[current];
@@ -56,6 +58,26 @@ export function StageDeck({ heading, intro, label, slides, aside, lead }: Props)
     if (index > 0) setCurrent(index);
     // Only on first load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The tab row never wraps; when it doesn't fit it scrolls sideways and fades at the edge.
+  useEffect(() => {
+    const list = tablist.current;
+    if (!list) return;
+    // Fade only the edges that have tabs hidden beyond them.
+    const measure = () => {
+      const left = list.scrollLeft > 1;
+      const right = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+      setFade((f) => (f.left === left && f.right === right ? f : { left, right }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    list.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      list.removeEventListener("scroll", measure);
+    };
   }, []);
 
   // Keep the active tab visible when the tab row scrolls sideways (phones).
@@ -178,7 +200,14 @@ export function StageDeck({ heading, intro, label, slides, aside, lead }: Props)
       {many && (
         <div className="switcher">
           {lead}
-          <div role="tablist" aria-label={label} onKeyDown={onTabKey}>
+          <div
+            ref={tablist}
+            role="tablist"
+            aria-label={label}
+            onKeyDown={onTabKey}
+            data-fade-left={fade.left ? "" : undefined}
+            data-fade-right={fade.right ? "" : undefined}
+          >
             {slides.map((slide, i) => (
               <button
                 key={slide.key}

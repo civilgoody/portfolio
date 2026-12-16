@@ -434,7 +434,7 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        title: "One screen per page",
+        title: "One screen",
         bg: "/images/bg/this-site-2.webp",
         body: [
           "Every page is the same stage: a heading, one coloured panel and tabs underneath. Case studies became tabs instead of long scrolls, so you can read a whole project without scrolling.",
