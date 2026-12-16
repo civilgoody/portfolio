@@ -604,6 +604,15 @@ svg {
   border-top: 1px solid rgb(255 255 255 / 0.3);
 }
 
+/* Longer lists (five or more rows) tighten up so they still fit the stage. */
+.points[data-dense] > div {
+  padding: clamp(8px, 1.1vh, 13px) 0;
+}
+
+.points[data-dense] .row-line {
+  margin-top: 1px;
+}
+
 .points > div:last-child {
   border-bottom: 1px solid rgb(255 255 255 / 0.3);
 }

@@ -18,7 +18,7 @@ export function ShotImage({ shot, priority }: { shot: Shot; priority?: boolean }
 /** A fact list that sits straight on the stage, with hairlines between rows. */
 export function PointList({ points }: { points: { label: ReactNode; value: ReactNode; key?: string }[] }) {
   return (
-    <dl className="points">
+    <dl className="points" data-dense={points.length > 4 ? "" : undefined}>
       {points.map((p, i) => (
         <div key={p.key ?? i}>
           <dt>{p.label}</dt>
