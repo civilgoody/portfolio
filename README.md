@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Goodluck Lawani: portfolio
 
-## Getting Started
+My portfolio. Live at **[goodydev.vercel.app](https://goodydev.vercel.app)**.
 
-First, run the development server:
+Every page fits on one screen: a heading, one coloured stage and a row of tabs. Six projects each get a tabbed case study, and every tab has its own background generated with Google Flow. The previous version of the site is kept at [/v1](https://goodydev.vercel.app/v1) for comparison.
+
+How it was made, from the first brainstorm to shipping: [docs/how-i-built-this.md](docs/how-i-built-this.md).
+
+## Stack
+
+Next.js 16 (App Router, every page static), React 19, TypeScript and plain CSS. Geist and Geist Mono are served locally, icons come from Phosphor, and the social preview is drawn with `next/og`. Deployed on Vercel from `main`.
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm build   # production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it's put together
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What's there |
+| --- | --- |
+| `src/components/stage-deck.tsx` | The one layout every page uses: heading, stage, tabs. Handles arrow keys anywhere on the page, swipe on touch, crossfading backgrounds, and opening on a given tab with `?p=<key>`. |
+| `src/lib/projects.ts` | All project content: copy, colours, screenshots, case-study tabs and the backgrounds for each. |
+| `src/components/showcase.tsx` | The home page: one stage slide per project. |
+| `src/app/work/[slug]/page.tsx` | Case studies, generated from `projects.ts`. |
+| `src/app/about`, `src/app/contact` | About (Me, Experience, Side projects) and Get in touch. |
+| `src/app/globals.css` | All styles, including the stage, tabs, fact lists and phone layout. |
+| `public/images/bg` | Generated stage backgrounds, one per tab. |
+| `public/images/work` | Project screenshots. Books and Tasks use sample data. |
+| `public/v1` | A static export of the previous site, served at `/v1` and kept out of search results. |
+| `docs/design` | The design concepts the site started from. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a project
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add an entry to `PROJECTS` in `src/lib/projects.ts`: name, stage colour (white text on it needs to pass WCAG AA), a screenshot, and its case-study sections.
+2. Give the project and each section a background in `public/images/bg`. A 16:9 image with a calm left side keeps the text readable.
+3. The home page tab and the case study at `/work/<slug>` appear automatically.
