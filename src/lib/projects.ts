@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
         bg: "/images/bg/ezzfpl-2.webp",
         body: [
           "Next.js API routes sit in front of the public FPL API, so the client always talks to one place.",
-          "Plans live in the browser first, so you can plan without an account. Sign in and the whole plan store is copied to MongoDB, pulled on sign-in and pushed on change.",
+          "Plans live in the browser first, so you can plan without an account. Sign in and your plans are copied to MongoDB: merged with what's on the device the first time, pushed after each change and refreshed when you switch devices.",
           "The FPL API has no price history, so a daily cron job snapshots every player's price and records what changed.",
         ],
         visual: [
@@ -101,10 +101,16 @@ export const PROJECTS: Project[] = [
         title: "Hard parts",
         bg: "/images/bg/ezzfpl-3.webp",
         body: [
-          "FPL state changes at hard deadlines. Chips reset, gameweeks lock, and some weeks a team plays twice or not at all. State that looks fine mid-season can quietly break at a rollover.",
-          "Free transfers are worked out from your squad history, and the planner flags transfers that conflict before you rely on them.",
+          "My first planner edited the squad directly. Every transfer, swap and captain change rewrote the saved team, and the bugs kept piling up until the planner broke.",
+          "I rebuilt it around event sourcing. Each change is now a timestamped event, and the squad, bank and free transfers for any gameweek are worked out by replaying those events in order. Wildcard changes carry forward, Free Hit changes snap back after one week, and free transfers build up to five.",
+          "Because a plan is just a list of events, I can keep several plans side by side and flag a transfer that no longer fits your real squad.",
         ],
-        visual: shot("/images/work/ezzfpl-xpts.webp", "Expected points for the next six gameweeks, ranked by player"),
+        visual: [
+          { label: "Stored", value: "Events, not squads" },
+          { label: "Rebuilt", value: "By replaying every gameweek in order" },
+          { label: "Chips", value: "Wildcard persists, Free Hit reverts" },
+          { label: "Conflicts", value: "Flagged against your real squad" },
+        ],
       },
       {
         title: "What I learned",
